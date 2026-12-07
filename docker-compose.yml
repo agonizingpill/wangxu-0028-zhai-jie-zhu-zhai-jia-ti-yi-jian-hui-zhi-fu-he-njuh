@@ -8,6 +8,7 @@ x-runtime: &runtime
   DEMO_ADMIN_PASSWORD: ${DEMO_ADMIN_PASSWORD:-admin-wangxu-demo}
   DEMO_OPERATOR_PASSWORD: ${DEMO_OPERATOR_PASSWORD:-operator-wangxu-demo}
   DEMO_VIEWER_PASSWORD: ${DEMO_VIEWER_PASSWORD:-viewer-wangxu-demo}
+  DEMO_REVIEWER_PASSWORD: ${DEMO_REVIEWER_PASSWORD:-reviewer-wangxu-demo}
 services:
   gateway:
     image: nginx:1.27-alpine

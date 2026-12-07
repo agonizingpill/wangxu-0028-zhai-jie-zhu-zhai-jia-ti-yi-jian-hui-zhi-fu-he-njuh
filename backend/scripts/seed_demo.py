@@ -13,13 +13,23 @@ from domain.seed import seed
 def demo():
     with transaction() as conn:
         conn.execute("SELECT pg_advisory_xact_lock(884301)")
-        for role in ("admin", "operator", "viewer"):
-            found = conn.execute("SELECT 1 FROM users WHERE username=%s", (role,)).fetchone()
+        demo_users = (
+            ("admin", "admin"),
+            ("operator", "operator"),
+            ("viewer", "viewer"),
+            ("reviewer1", "reviewer"),
+            ("reviewer2", "reviewer"),
+        )
+        for username, role in demo_users:
+            found = conn.execute("SELECT 1 FROM users WHERE username=%s", (username,)).fetchone()
             if found is None:
-                password = os.environ.get(f"DEMO_{role.upper()}_PASSWORD", f"{role}-wangxu-demo")
+                env_name = "ADMIN" if username == "admin" else username.upper().rstrip("12")
+                password = os.environ.get(
+                    f"DEMO_{env_name}_PASSWORD", f"{username}-wangxu-demo"
+                )
                 conn.execute(
                     "INSERT INTO users(username,password,role) VALUES (%s,%s,%s) ON CONFLICT DO NOTHING",
-                    (role, encode_password(password), role),
+                    (username, encode_password(password), role),
                 )
         seed(conn)
         tables = conn.execute(
